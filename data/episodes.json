@@ -1,5 +1,28 @@
 [
  {
+  "day": 5,
+  "week": 1,
+  "track": "Quiet Is a Way to Lead",
+  "kind": "failure_mode",
+  "title": "The Hidden Cost of Being Pleasant Only When Approached",
+  "homework": "Reach out first to one peer or teammate today with a short, specific check-in before they have to come to you.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-005",
+  "publishedAt": "2026-11-29T11:45:00",
+  "audioPath": "/audio/day-005-the-hidden-cost-of-being-pleasant-only-when-approached-4056525.mp3",
+  "transcriptPath": "/transcripts/day-005-4056525.txt",
+  "audioBytes": 4056525,
+  "durationSeconds": 337,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1052,
+   "lra": 3.9,
+   "lufs": -16.6,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 4,
   "week": 1,
   "track": "Quiet Is a Way to Lead",

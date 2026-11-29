@@ -5,3 +5,4 @@
 2026-11-25 16:43 OK made:0 ondisk:1 ledger:1 missing:0 key:primary PUSHED emailed:+1
 2026-11-26 06:47 OK made:1 ondisk:2 ledger:2 missing:0 key:primary PUSHED emailed:+1
 2026-11-27 06:47 OK made:1 ondisk:3 ledger:3 missing:0 key:primary PUSHED emailed:+1
+2026-11-28 06:47 OK made:1 ondisk:4 ledger:4 missing:0 key:primary PUSHED emailed:+1
