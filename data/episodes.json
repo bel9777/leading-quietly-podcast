@@ -1,5 +1,28 @@
 [
  {
+  "day": 6,
+  "week": 1,
+  "track": "Quiet Is a Way to Lead",
+  "kind": "case_study",
+  "title": "Free Trait Theory and the Restorative Niche",
+  "homework": "Audit next week's calendar and block one 15-minute quiet prep window before your highest-stakes meeting and 15 minutes right after.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-006",
+  "publishedAt": "2026-11-30T11:45:00",
+  "audioPath": "/audio/day-006-free-trait-theory-and-the-restorative-niche-4726701.mp3",
+  "transcriptPath": "/transcripts/day-006-4726701.txt",
+  "audioBytes": 4726701,
+  "durationSeconds": 393,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1131,
+   "lra": 3.9,
+   "lufs": -16.5,
+   "dipSeconds": 0.1,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 5,
   "week": 1,
   "track": "Quiet Is a Way to Lead",
