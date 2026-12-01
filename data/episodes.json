@@ -1,5 +1,28 @@
 [
  {
+  "day": 7,
+  "week": 1,
+  "track": "Quiet Is a Way to Lead",
+  "kind": "drill",
+  "title": "Week 1 Spoken Drill: Explaining Your Quiet Leadership Style",
+  "homework": "Say the 60-second quiet-leadership answer out loud once today without reading any notes.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-007",
+  "publishedAt": "2026-12-01T11:45:00",
+  "audioPath": "/audio/day-007-week-1-spoken-drill-explaining-your-quiet-leadership-style-4500621.mp3",
+  "transcriptPath": "/transcripts/day-007-4500621.txt",
+  "audioBytes": 4500621,
+  "durationSeconds": 374,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1125,
+   "lra": 3.8,
+   "lufs": -16.5,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 6,
   "week": 1,
   "track": "Quiet Is a Way to Lead",
