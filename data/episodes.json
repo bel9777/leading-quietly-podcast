@@ -1,5 +1,28 @@
 [
  {
+  "day": 8,
+  "week": 2,
+  "track": "Speaking Up, Briefly and Early",
+  "kind": "playbook",
+  "title": "The Three-Thought Structure for Thinking on Your Feet",
+  "homework": "Use the What / So What / Now What frame once today when asked for your read on an open issue, then stop.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-008",
+  "publishedAt": "2026-12-02T11:45:00",
+  "audioPath": "/audio/day-008-the-three-thought-structure-for-thinking-on-your-feet-4749741.mp3",
+  "transcriptPath": "/transcripts/day-008-4749741.txt",
+  "audioBytes": 4749741,
+  "durationSeconds": 395,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1175,
+   "lra": 4.4,
+   "lufs": -16.6,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 7,
   "week": 1,
   "track": "Quiet Is a Way to Lead",
