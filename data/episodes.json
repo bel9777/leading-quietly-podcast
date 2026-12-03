@@ -1,5 +1,28 @@
 [
  {
+  "day": 9,
+  "week": 2,
+  "track": "Speaking Up, Briefly and Early",
+  "kind": "playbook",
+  "title": "Visibility Without Self-Promotion: Lead With What Changed",
+  "homework": "Rewrite the first sentence of your next status update so it starts with the measurable change, not the activity.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-009",
+  "publishedAt": "2026-12-03T11:45:00",
+  "audioPath": "/audio/day-009-visibility-without-self-promotion-lead-with-what-changed-4559373.mp3",
+  "transcriptPath": "/transcripts/day-009-4559373.txt",
+  "audioBytes": 4559373,
+  "durationSeconds": 379,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1090,
+   "lra": 3.7,
+   "lufs": -16.6,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 8,
   "week": 2,
   "track": "Speaking Up, Briefly and Early",
