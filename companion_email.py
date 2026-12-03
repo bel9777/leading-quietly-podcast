@@ -39,10 +39,14 @@ EMAILED_FILE = REPO / "data" / "emailed.json"
 
 
 def _mailfmt():
-    spec = importlib.util.spec_from_file_location("mailfmt", str(HOME / "fleet-watchdog" / "mailfmt.py"))
-    mod = importlib.util.module_from_spec(spec)
-    spec.loader.exec_module(mod)
-    return mod
+    # Laptop copy first, then the vendored copy (cloud runner). Callers fall back to plain text on any error.
+    for path in (HOME / "fleet-watchdog" / "mailfmt.py", REPO / "vendor" / "mailfmt.py"):
+        if path.exists():
+            spec = importlib.util.spec_from_file_location("mailfmt", str(path))
+            mod = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(mod)
+            return mod
+    raise FileNotFoundError("mailfmt.py")
 
 
 def gmail_token():
@@ -130,13 +134,13 @@ def build_email_for_episode(ep, podcast_mod):
         if not hit:
             return subject, body
         scrub = hit
-    raise RuntimeError(f"email content guard blocked on '{scrub}'")
+    raise RuntimeError(f"email content guard blocked on '{getattr(podcast_mod, '_shown', str)(scrub)}'")
 
 
 def send_email(subject, text, podcast_mod):
     hit = _guard_text(subject + "\n" + text, podcast_mod)
     if hit:
-        raise RuntimeError(f"email content guard blocked on '{hit}'")
+        raise RuntimeError(f"email content guard blocked on '{getattr(podcast_mod, '_shown', str)(hit)}'")
     tok = gmail_token()
     me = gmail_get(tok, "profile")["emailAddress"]
     msg = EmailMessage()

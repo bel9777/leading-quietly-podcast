@@ -6,14 +6,16 @@ so podcast.py adds it as a bonus "Full Week N" item in feed.xml.
 """
 import hashlib
 import json
+import shutil
 import subprocess
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent
 HOME = Path.home()
-FFMPEG = (HOME / r"AppData\Local\Microsoft\WinGet\Packages"
-          r"\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe"
-          r"\ffmpeg-8.1.2-full_build\bin\ffmpeg.exe")
+_WINGET_FFMPEG = (HOME / r"AppData\Local\Microsoft\WinGet\Packages"
+                  r"\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe"
+                  r"\ffmpeg-8.1.2-full_build\bin\ffmpeg.exe")
+FFMPEG = _WINGET_FFMPEG if _WINGET_FFMPEG.exists() else Path(shutil.which("ffmpeg") or _WINGET_FFMPEG)
 SITE = "https://bel9777.github.io/leading-quietly-podcast"
 WEEKLY_DIR = REPO / "docs" / "weekly"
 WEEKLY_JSON = REPO / "data" / "weekly.json"

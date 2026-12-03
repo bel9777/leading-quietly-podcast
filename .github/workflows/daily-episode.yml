@@ -1,0 +1,136 @@
+name: daily-episode
+
+# STAGE A (built 2026-12-02): dispatch-only. Nothing here can fire on its own.
+# mode=dry  -> DRY_RUN=1: no Gemini call, no email, no commit or push, no heartbeat.
+# mode=real -> the full run (generates, publishes to Pages, emails, commits the heartbeat). Do not use before cutover.
+#
+# CUTOVER (stage B, not enabled): add this block under `on:` and disable the Windows task "Leading Quietly Podcast daily".
+#   schedule:
+#     - cron: "47 10 * * *"   # 06:47 America/New_York during daylight time (UTC-4)
+#     - cron: "47 11 * * *"   # 06:47 America/New_York during standard time (UTC-5)
+# Exactly one of the two passes the New York hour gate below, so the job keeps its local
+# time across clock changes and never runs twice.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "dry = nothing sent, published or committed; real = full run"
+        type: choice
+        options: [dry, real]
+        default: dry
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-episode
+  cancel-in-progress: false
+
+env:
+  TZ: America/New_York
+  PYTHONUNBUFFERED: "1"
+  PODCAST_REDACT: "1"
+  DRY_RUN: ${{ (github.event_name != 'schedule' && inputs.mode != 'real') && '1' || '' }}
+
+jobs:
+  episode:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: New York hour gate
+        id: gate
+        run: |
+          hour=$(TZ=America/New_York date +%H)
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$hour" != "06" ]; then
+            echo "go=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping: New York hour is $hour, this run is for 06."
+          else
+            echo "go=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v4
+        if: steps.gate.outputs.go == 'true'
+
+      - name: Git identity and upstream
+        if: steps.gate.outputs.go == 'true'
+        run: |
+          git config user.name "bel9777"
+          git config user.email "283009259+bel9777@users.noreply.github.com"
+          git branch --set-upstream-to=origin/main
+
+      - uses: actions/setup-python@v5
+        if: steps.gate.outputs.go == 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Install ffmpeg
+        if: steps.gate.outputs.go == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+
+      - name: Write private inputs (Gemini key, content-guard list)
+        if: steps.gate.outputs.go == 'true'
+        env:
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          PODCAST_BLOCK_B64: ${{ secrets.PODCAST_BLOCK_B64 }}
+        run: |
+          umask 077
+          mkdir -p "$HOME/.ai-keys"
+          printf '%s' "$GEMINI_API_KEY" > "$HOME/.ai-keys/gemini-api-key.txt"
+          printf '%s' "$PODCAST_BLOCK_B64" | base64 -d > "$HOME/.ai-keys/podcast-block.txt"
+
+      - name: Write Gmail sign-in (real runs only)
+        if: steps.gate.outputs.go == 'true' && env.DRY_RUN != '1'
+        env:
+          GMAIL_CREDENTIALS_B64: ${{ secrets.GMAIL_CREDENTIALS_B64 }}
+          GMAIL_OAUTH_KEYS_B64: ${{ secrets.GMAIL_OAUTH_KEYS_B64 }}
+        run: |
+          umask 077
+          mkdir -p "$HOME/.gmail-mcp"
+          printf '%s' "$GMAIL_CREDENTIALS_B64" | base64 -d > "$HOME/.gmail-mcp/credentials.json"
+          printf '%s' "$GMAIL_OAUTH_KEYS_B64" | base64 -d > "$HOME/.gmail-mcp/gcp-oauth.keys.json"
+
+      # data/emailed.json is gitignored (message ids), so it travels in the Actions cache,
+      # seeded once from a secret. Without it a real run would re-send every companion email.
+      - name: Restore emailed state
+        if: steps.gate.outputs.go == 'true'
+        uses: actions/cache/restore@v4
+        with:
+          path: data/emailed.json
+          key: emailed-state-${{ github.run_id }}
+          restore-keys: emailed-state-
+
+      - name: Seed emailed state if the cache is empty
+        if: steps.gate.outputs.go == 'true'
+        env:
+          EMAILED_SEED_B64: ${{ secrets.EMAILED_SEED_B64 }}
+        run: |
+          if [ ! -s data/emailed.json ]; then
+            mkdir -p data
+            printf '%s' "$EMAILED_SEED_B64" | base64 -d > data/emailed.json
+            echo "emailed.json seeded from secret"
+          else
+            echo "emailed.json restored from cache"
+          fi
+
+      - name: Run podcast.py
+        if: steps.gate.outputs.go == 'true'
+        run: python podcast.py --run
+
+      - name: Save emailed state
+        if: always() && steps.gate.outputs.go == 'true' && env.DRY_RUN != '1'
+        uses: actions/cache/save@v4
+        with:
+          path: data/emailed.json
+          key: emailed-state-${{ github.run_id }}
+
+      - name: Commit heartbeat
+        if: always() && steps.gate.outputs.go == 'true' && env.DRY_RUN != '1'
+        run: |
+          git add _RUN-LOG.md
+          if git diff --cached --quiet; then echo "no heartbeat line to commit"; exit 0; fi
+          git commit -q -m "Heartbeat (cloud run ${GITHUB_RUN_ID})"
+          for i in 1 2 3; do
+            git pull --rebase -q && git push -q && exit 0
+            sleep 10
+          done
+          exit 1

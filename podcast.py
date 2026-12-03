@@ -30,9 +30,11 @@ import io
 import json
 import os
 import re
+import shutil
 import socket
 import subprocess
 import sys
+import tempfile
 import time
 import urllib.error
 import urllib.request
@@ -56,6 +58,16 @@ os.environ["GIT_TERMINAL_PROMPT"] = "0"
 
 HOME = Path.home()
 REPO = Path(__file__).resolve().parent
+# Cloud runner switches (both unset on the laptop, so laptop behaviour is unchanged).
+# DRY_RUN=1: print what would happen, make no Gemini call, send no email, commit/push nothing.
+# PODCAST_REDACT=1: never print or log a content-guard term (the Actions log is public).
+DRY_RUN = os.environ.get("DRY_RUN") == "1"
+REDACT_HITS = os.environ.get("PODCAST_REDACT") == "1"
+
+
+def _shown(term):
+    return "<redacted>" if REDACT_HITS else term
+
 START_DATE = date(2026, 11, 25)  # Day 1 = Wed 2026-11-25
 
 SHOW_TITLE = "Leading Quietly"
@@ -96,9 +108,10 @@ AUDIO_FILTERS = "dynaudnorm=f=300:g=31:p=0.95,loudnorm=I=-16:TP=-1.5:LRA=7"
 MAX_LRA, MIN_I, MAX_I = 8.5, -19.5, -13.5
 DIP_LU, MAX_DIP_SECONDS = 6, 3.0
 CHUNK_PARTS = 4
-FFMPEG = (HOME / r"AppData\Local\Microsoft\WinGet\Packages"
-          r"\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe"
-          r"\ffmpeg-8.1.2-full_build\bin\ffmpeg.exe")
+_WINGET_FFMPEG = (HOME / r"AppData\Local\Microsoft\WinGet\Packages"
+                  r"\Gyan.FFmpeg_Microsoft.Winget.Source_8wekyb3d8bbwe"
+                  r"\ffmpeg-8.1.2-full_build\bin\ffmpeg.exe")
+FFMPEG = _WINGET_FFMPEG if _WINGET_FFMPEG.exists() else Path(shutil.which("ffmpeg") or _WINGET_FFMPEG)
 
 TEXT_TIMEOUT, TTS_TIMEOUT = 60, 600
 RUN_CAP_SECONDS = 3 * 3600
@@ -371,9 +384,9 @@ def gen_script(item):
         hit = check_block(item["title"] + "\n" + script)
         if not hit:
             return script
-        print(f"    content guard hit '{hit}' on attempt {attempt + 1}; retrying with scrub")
+        print(f"    content guard hit '{_shown(hit)}' on attempt {attempt + 1}; retrying with scrub")
         scrub = hit
-    raise RuntimeError(f"content-guard-blocked:{scrub}")
+    raise RuntimeError(f"content-guard-blocked:{_shown(scrub)}")
 
 
 def _split_script(script, parts):
@@ -720,13 +733,74 @@ def publish(msg):
     return True
 
 
+def _dry_run_report(days, syllabus, eps, no_push):
+    """DRY_RUN=1 path: report what a real run would do. Calls no Gemini API, sends no
+    email, commits and pushes nothing, writes no heartbeat."""
+    print("DRY_RUN=1: nothing below is executed (no Gemini call, no email, no commit or push, no heartbeat).")
+    if not days:
+        print("  nothing due: a real run would make no Gemini script or TTS call today")
+    for day in days:
+        item = syllabus.get(day)
+        what = f"'{item['title']}'" if item else "(extension day: would ask Gemini to plan it first)"
+        print(f"  would generate day {day}: {what} (Gemini script + TTS, encode, QA gates, write audio)")
+    ff = str(FFMPEG)
+    try:
+        ver = subprocess.run([ff, "-version"], capture_output=True, text=True, timeout=30).stdout.splitlines()[0]
+        with tempfile.TemporaryDirectory() as td:
+            probe = Path(td) / "probe.mp3"
+            r = subprocess.run([ff, "-y", "-loglevel", "error", "-f", "lavfi", "-i", "sine=frequency=440:duration=3",
+                                "-af", AUDIO_FILTERS, "-codec:a", "libmp3lame", "-b:a", "96k", str(probe)],
+                               capture_output=True, text=True, timeout=60)
+            ok = r.returncode == 0 and probe.exists() and probe.stat().st_size > 0
+        print(f"  ffmpeg: {ver.split(' Copyright')[0]}; encode filter-chain probe: {'OK' if ok else 'FAIL'}")
+    except Exception as e:
+        print(f"  ffmpeg: unavailable ({type(e).__name__})")
+    try:
+        check_git_identity()
+        ident = "OK (GitHub no-reply address)"
+    except Exception as e:
+        ident = f"FAIL ({e})"
+    ahead = subprocess.run(["git", "-C", str(REPO), "rev-list", "--count", "@{u}..HEAD"],
+                           capture_output=True, text=True).stdout.strip() or "n/a (no upstream)"
+    build_feed(eps)   # rewrites docs/feed.xml and docs/index.html inside this checkout only; never committed
+    build_index(eps)
+    changed = subprocess.run(["git", "-C", str(REPO), "status", "--porcelain"],
+                             capture_output=True, text=True).stdout.splitlines()
+    print(f"  git identity check: {ident}; commits ahead of upstream: {ahead}; "
+          f"feed/index rebuild changes {len(changed)} path(s)")
+    if no_push:
+        print("  would skip publish (--no-push)")
+    else:
+        label = f"day(s) {', '.join(map(str, days))}" if days else "feed refresh"
+        print(f"  would publish: git pull --rebase, add -A, commit 'Episodes: {label}' (only if changes), "
+              "pull --rebase, verify enclosures, push")
+    try:
+        import companion_email
+        emailed = companion_email.load_emailed()
+        pending = sorted(d for d in set(eps) | set(days) if str(d) not in emailed)
+        print(f"  email state: {len(emailed)} day(s) already recorded in data/emailed.json")
+        if not emailed:
+            print("  WARNING: data/emailed.json is absent here, so a real run would re-send EVERY episode's companion email")
+        try:
+            mf = companion_email._mailfmt()
+            print(f"  mailfmt: {'vendored copy' if 'vendor' in Path(mf.__file__).parts else 'laptop copy'}")
+        except Exception:
+            print("  mailfmt: not found (emails would be plain text)")
+        print(f"  would email {len(pending)} companion message(s)"
+              + (f" for day(s) {', '.join(map(str, pending))}" if pending else "")
+              + " via Gmail (to the account's own mailbox)")
+    except Exception as e:
+        print(f"  email check failed: {type(e).__name__}")
+    print("  heartbeat: not written in a dry run")
+
+
 def main():
     run = "--run" in sys.argv
     no_push = "--no-push" in sys.argv
     limit = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
     started = datetime.now()
 
-    if run and not no_push:
+    if run and not no_push and not DRY_RUN:
         git_sync()
 
     today = date.today()
@@ -739,6 +813,9 @@ def main():
         return
 
     queue = [missing[-1]] + missing[:-1] if missing else []
+    if DRY_RUN:
+        _dry_run_report(queue[:limit] if limit else queue, syllabus, eps, no_push)
+        return
     made, fails, stopped = [], [], ""
     for day in (queue[:limit] if limit else queue):
         if (datetime.now() - started).total_seconds() > RUN_CAP_SECONDS:
