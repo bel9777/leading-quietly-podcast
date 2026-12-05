@@ -1,5 +1,28 @@
 [
  {
+  "day": 11,
+  "week": 2,
+  "track": "Speaking Up, Briefly and Early",
+  "kind": "research",
+  "title": "Why Writing First Beats Loud Brainstorming",
+  "homework": "Send one short written question or one-page summary ahead of an upcoming meeting so people arrive having already thought.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-011",
+  "publishedAt": "2026-12-05T11:45:00",
+  "audioPath": "/audio/day-011-why-writing-first-beats-loud-brainstorming-4475853.mp3",
+  "transcriptPath": "/transcripts/day-011-4475853.txt",
+  "audioBytes": 4475853,
+  "durationSeconds": 372,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1100,
+   "lra": 3.9,
+   "lufs": -16.8,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 10,
   "week": 2,
   "track": "Speaking Up, Briefly and Early",
