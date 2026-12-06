@@ -1,5 +1,28 @@
 [
  {
+  "day": 12,
+  "week": 2,
+  "track": "Speaking Up, Briefly and Early",
+  "kind": "failure_mode",
+  "title": "When Silence Gets Misread as Doubt or Agreement",
+  "homework": "Practice saying 'Let me check that and get back to you by [specific time]' instead of rushing a half-formed answer.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-012",
+  "publishedAt": "2026-12-06T11:45:00",
+  "audioPath": "/audio/day-012-when-silence-gets-misread-as-doubt-or-agreement-4531437.mp3",
+  "transcriptPath": "/transcripts/day-012-4531437.txt",
+  "audioBytes": 4531437,
+  "durationSeconds": 377,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1133,
+   "lra": 4.5,
+   "lufs": -16.6,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 11,
   "week": 2,
   "track": "Speaking Up, Briefly and Early",
