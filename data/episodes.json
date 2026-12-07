@@ -1,5 +1,28 @@
 [
  {
+  "day": 13,
+  "week": 2,
+  "track": "Speaking Up, Briefly and Early",
+  "kind": "case_study",
+  "title": "The Quiet Question That Moves a Senior Room",
+  "homework": "Bring one written, decision-shaping question to your next group meeting and ask it in the first ten minutes.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-013",
+  "publishedAt": "2026-12-07T11:45:00",
+  "audioPath": "/audio/day-013-the-quiet-question-that-moves-a-senior-room-4771053.mp3",
+  "transcriptPath": "/transcripts/day-013-4771053.txt",
+  "audioBytes": 4771053,
+  "durationSeconds": 397,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1146,
+   "lra": 3.9,
+   "lufs": -16.7,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 12,
   "week": 2,
   "track": "Speaking Up, Briefly and Early",
