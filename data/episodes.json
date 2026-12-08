@@ -1,5 +1,28 @@
 [
  {
+  "day": 14,
+  "week": 2,
+  "track": "Speaking Up, Briefly and Early",
+  "kind": "drill",
+  "title": "Week 2 Spoken Drill: Speaking Early and Thinking Under Pressure",
+  "homework": "Answer aloud in 60 seconds: 'Will you speak up and push back in a room of senior executives?'",
+  "format": "two-host",
+  "guid": "leading-quietly-day-014",
+  "publishedAt": "2026-12-08T11:45:00",
+  "audioPath": "/audio/day-014-week-2-spoken-drill-speaking-early-and-thinking-under-pressu-4378797.mp3",
+  "transcriptPath": "/transcripts/day-014-4378797.txt",
+  "audioBytes": 4378797,
+  "durationSeconds": 364,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1040,
+   "lra": 4.2,
+   "lufs": -16.6,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 13,
   "week": 2,
   "track": "Speaking Up, Briefly and Early",
