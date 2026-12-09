@@ -1,5 +1,28 @@
 [
  {
+  "day": 15,
+  "week": 3,
+  "track": "Listening, Coaching, and Building Order",
+  "kind": "playbook",
+  "title": "Reflect the Concern Before You Answer a Loaded Question",
+  "homework": "Once today, paraphrase a broad or ambiguous question in one sentence before answering it.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-015",
+  "publishedAt": "2026-12-09T11:45:00",
+  "audioPath": "/audio/day-015-reflect-the-concern-before-you-answer-a-loaded-question-4146381.mp3",
+  "transcriptPath": "/transcripts/day-015-4146381.txt",
+  "audioBytes": 4146381,
+  "durationSeconds": 345,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1041,
+   "lra": 3.7,
+   "lufs": -16.8,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 14,
   "week": 2,
   "track": "Speaking Up, Briefly and Early",
