@@ -1,5 +1,28 @@
 [
  {
+  "day": 16,
+  "week": 3,
+  "track": "Listening, Coaching, and Building Order",
+  "kind": "playbook",
+  "title": "Building Order Into the Process When You Aren't Tidy by Nature",
+  "homework": "Identify one recurring task that currently depends on memory and write a three-line standard or calendar trigger for it.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-016",
+  "publishedAt": "2026-12-10T11:45:00",
+  "audioPath": "/audio/day-016-building-order-into-the-process-when-you-aren-t-tidy-by-natu-4777101.mp3",
+  "transcriptPath": "/transcripts/day-016-4777101.txt",
+  "audioBytes": 4777101,
+  "durationSeconds": 398,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1204,
+   "lra": 3.8,
+   "lufs": -16.5,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 15,
   "week": 3,
   "track": "Listening, Coaching, and Building Order",
