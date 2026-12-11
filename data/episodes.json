@@ -1,5 +1,28 @@
 [
  {
+  "day": 17,
+  "week": 3,
+  "track": "Listening, Coaching, and Building Order",
+  "kind": "script_lab",
+  "title": "Coaching Without Taking Over the Keyboard (Role-Play)",
+  "homework": "In your next one-on-one, ask 'What do you think we should do here?' and stay completely silent until they finish.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-017",
+  "publishedAt": "2026-12-11T11:45:00",
+  "audioPath": "/audio/day-017-coaching-without-taking-over-the-keyboard-role-play-4504077.mp3",
+  "transcriptPath": "/transcripts/day-017-4504077.txt",
+  "audioBytes": 4504077,
+  "durationSeconds": 375,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1157,
+   "lra": 4.2,
+   "lufs": -16.8,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 16,
   "week": 3,
   "track": "Listening, Coaching, and Building Order",
