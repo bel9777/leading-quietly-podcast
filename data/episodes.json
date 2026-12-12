@@ -1,5 +1,28 @@
 [
  {
+  "day": 18,
+  "week": 3,
+  "track": "Listening, Coaching, and Building Order",
+  "kind": "research",
+  "title": "Multipliers vs. Accidental Diminishers (Liz Wiseman)",
+  "homework": "Spot one task you normally rescue yourself and ask who could own the next iteration with your guardrails.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-018",
+  "publishedAt": "2026-12-12T11:45:00",
+  "audioPath": "/audio/day-018-multipliers-vs-accidental-diminishers-liz-wiseman-4720653.mp3",
+  "transcriptPath": "/transcripts/day-018-4720653.txt",
+  "audioBytes": 4720653,
+  "durationSeconds": 393,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1152,
+   "lra": 3.9,
+   "lufs": -16.8,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 17,
   "week": 3,
   "track": "Listening, Coaching, and Building Order",
