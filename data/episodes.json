@@ -1,5 +1,28 @@
 [
  {
+  "day": 19,
+  "week": 3,
+  "track": "Listening, Coaching, and Building Order",
+  "kind": "failure_mode",
+  "title": "Changing Processes Faster Than the Owner Can Follow",
+  "homework": "Before improving someone else's workflow this week, ask them: 'What part of this process wastes the most of your time?'",
+  "format": "two-host",
+  "guid": "leading-quietly-day-019",
+  "publishedAt": "2026-12-13T11:45:00",
+  "audioPath": "/audio/day-019-changing-processes-faster-than-the-owner-can-follow-4716621.mp3",
+  "transcriptPath": "/transcripts/day-019-4716621.txt",
+  "audioBytes": 4716621,
+  "durationSeconds": 392,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1194,
+   "lra": 3.8,
+   "lufs": -16.7,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 18,
   "week": 3,
   "track": "Listening, Coaching, and Building Order",

@@ -63,6 +63,9 @@ REPO = Path(__file__).resolve().parent
 # PODCAST_REDACT=1: never print or log a content-guard term (the Actions log is public).
 DRY_RUN = os.environ.get("DRY_RUN") == "1"
 REDACT_HITS = os.environ.get("PODCAST_REDACT") == "1"
+# 2026-12-12 (Decision N58): the per-episode companion email is OFF. The podcast build, feed and deploy are unchanged.
+# Set PODCAST_COMPANION_EMAIL=1 to turn the email back on.
+COMPANION_EMAIL = os.environ.get("PODCAST_COMPANION_EMAIL") == "1"
 
 
 def _shown(term):
@@ -774,6 +777,10 @@ def _dry_run_report(days, syllabus, eps, no_push):
         label = f"day(s) {', '.join(map(str, days))}" if days else "feed refresh"
         print(f"  would publish: git pull --rebase, add -A, commit 'Episodes: {label}' (only if changes), "
               "pull --rebase, verify enclosures, push")
+    if not COMPANION_EMAIL:
+        print("  companion email: OFF (N58, 2026-12-12); no email would be sent")
+        print("  heartbeat: not written in a dry run")
+        return
     try:
         import companion_email
         emailed = companion_email.load_emailed()
@@ -871,7 +878,7 @@ def main():
 
     # Pairing daily companion email (runs after push so web/transcript links exist).
     email_note = ""
-    if eps and not no_push and not pushed.startswith("PUSH-FAILED"):
+    if COMPANION_EMAIL and eps and not no_push and not pushed.startswith("PUSH-FAILED"):
         try:
             import companion_email
             sent = companion_email.send_missing(eps, sys.modules[__name__])
