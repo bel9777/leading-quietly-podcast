@@ -1,5 +1,28 @@
 [
  {
+  "day": 20,
+  "week": 3,
+  "track": "Listening, Coaching, and Building Order",
+  "kind": "case_study",
+  "title": "Intent-Based Leadership: Turn the Ship Around",
+  "homework": "Ask a teammate to bring a recommended action ('I intend to...') rather than just bringing an open question.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-020",
+  "publishedAt": "2026-12-14T11:45:00",
+  "audioPath": "/audio/day-020-intent-based-leadership-turn-the-ship-around-4801869.mp3",
+  "transcriptPath": "/transcripts/day-020-4801869.txt",
+  "audioBytes": 4801869,
+  "durationSeconds": 400,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1193,
+   "lra": 3.9,
+   "lufs": -16.7,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 19,
   "week": 3,
   "track": "Listening, Coaching, and Building Order",
