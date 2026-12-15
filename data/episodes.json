@@ -1,5 +1,28 @@
 [
  {
+  "day": 21,
+  "week": 3,
+  "track": "Listening, Coaching, and Building Order",
+  "kind": "drill",
+  "title": "Week 3 Spoken Drill: Coaching, Credit, and Scaling Systems",
+  "homework": "Answer aloud in 60 seconds: 'How do you lead experienced people who bring their own strong ideas?'",
+  "format": "two-host",
+  "guid": "leading-quietly-day-021",
+  "publishedAt": "2026-12-15T11:45:00",
+  "audioPath": "/audio/day-021-week-3-spoken-drill-coaching-credit-and-scaling-systems-4275981.mp3",
+  "transcriptPath": "/transcripts/day-021-4275981.txt",
+  "audioBytes": 4275981,
+  "durationSeconds": 356,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1081,
+   "lra": 4.6,
+   "lufs": -16.9,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 20,
   "week": 3,
   "track": "Listening, Coaching, and Building Order",
