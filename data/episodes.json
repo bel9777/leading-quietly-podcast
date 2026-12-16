@@ -1,5 +1,28 @@
 [
  {
+  "day": 22,
+  "week": 4,
+  "track": "Running the Room and Leading Specialists",
+  "kind": "playbook",
+  "title": "Generous Authority: Running a Meeting That Ends in Decisions",
+  "homework": "Open your next meeting with one crisp sentence stating what decision must be reached before the clock runs out.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-022",
+  "publishedAt": "2026-12-16T11:45:00",
+  "audioPath": "/audio/day-022-generous-authority-running-a-meeting-that-ends-in-decisions-5124717.mp3",
+  "transcriptPath": "/transcripts/day-022-5124717.txt",
+  "audioBytes": 5124717,
+  "durationSeconds": 427,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1337,
+   "lra": 3.7,
+   "lufs": -16.5,
+   "dipSeconds": 0.2,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 21,
   "week": 3,
   "track": "Listening, Coaching, and Building Order",
