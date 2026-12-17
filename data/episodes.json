@@ -1,5 +1,28 @@
 [
  {
+  "day": 23,
+  "week": 4,
+  "track": "Running the Room and Leading Specialists",
+  "kind": "playbook",
+  "title": "Naming the Lanes: Leading Someone With Deeper Domain Experience",
+  "homework": "Write down the exact lane boundary for one specialist peer or future direct report: what they own vs. what you own.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-023",
+  "publishedAt": "2026-12-17T11:45:00",
+  "audioPath": "/audio/day-023-naming-the-lanes-leading-someone-with-deeper-domain-experien-4413357.mp3",
+  "transcriptPath": "/transcripts/day-023-4413357.txt",
+  "audioBytes": 4413357,
+  "durationSeconds": 367,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1044,
+   "lra": 3.8,
+   "lufs": -16.5,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 22,
   "week": 4,
   "track": "Running the Room and Leading Specialists",
