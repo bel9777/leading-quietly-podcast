@@ -1,5 +1,28 @@
 [
  {
+  "day": 24,
+  "week": 4,
+  "track": "Running the Room and Leading Specialists",
+  "kind": "script_lab",
+  "title": "Returning the Floor After an Interruption (Role-Play)",
+  "homework": "Pick the phrasing that sounds most like you and say it out loud twice so it is ready the next time someone gets interrupted.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-024",
+  "publishedAt": "2026-12-18T11:45:00",
+  "audioPath": "/audio/day-024-returning-the-floor-after-an-interruption-role-play-4345965.mp3",
+  "transcriptPath": "/transcripts/day-024-4345965.txt",
+  "audioBytes": 4345965,
+  "durationSeconds": 362,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1125,
+   "lra": 4.3,
+   "lufs": -16.5,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 23,
   "week": 4,
   "track": "Running the Room and Leading Specialists",

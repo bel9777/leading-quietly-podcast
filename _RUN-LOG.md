@@ -24,3 +24,4 @@
 2026-12-14 06:46 OK made:1 ondisk:20 ledger:20 missing:0 key:primary PUSHED
 2026-12-15 06:47 OK made:1 ondisk:21 ledger:21 missing:0 key:primary PUSHED weekly:+1
 2026-12-16 06:47 OK made:1 ondisk:22 ledger:22 missing:0 key:primary PUSHED
+2026-12-17 06:46 OK made:1 ondisk:23 ledger:23 missing:0 key:primary PUSHED
