@@ -1,5 +1,28 @@
 [
  {
+  "day": 25,
+  "week": 4,
+  "track": "Running the Room and Leading Specialists",
+  "kind": "research",
+  "title": "Commitment and Consistency: Why Closing Out Loud Works",
+  "homework": "Close one meeting today out loud with person, deliverable, and date, and send the three-line summary before 5 PM.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-025",
+  "publishedAt": "2026-12-19T11:45:00",
+  "audioPath": "/audio/day-025-commitment-and-consistency-why-closing-out-loud-works-4550733.mp3",
+  "transcriptPath": "/transcripts/day-025-4550733.txt",
+  "audioBytes": 4550733,
+  "durationSeconds": 379,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1092,
+   "lra": 4.0,
+   "lufs": -16.8,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 24,
   "week": 4,
   "track": "Running the Room and Leading Specialists",
