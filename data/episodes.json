@@ -1,5 +1,28 @@
 [
  {
+  "day": 26,
+  "week": 4,
+  "track": "Running the Room and Leading Specialists",
+  "kind": "failure_mode",
+  "title": "Building Only Inside Your Comfort Zone (External Relationships)",
+  "homework": "Put one prepared 20-minute one-on-one with an adjacent department leader or external partner on next week's calendar.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-026",
+  "publishedAt": "2026-12-20T11:45:00",
+  "audioPath": "/audio/day-026-building-only-inside-your-comfort-zone-external-relationship-4811949.mp3",
+  "transcriptPath": "/transcripts/day-026-4811949.txt",
+  "audioBytes": 4811949,
+  "durationSeconds": 400,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1174,
+   "lra": 4.0,
+   "lufs": -16.7,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 25,
   "week": 4,
   "track": "Running the Room and Leading Specialists",
