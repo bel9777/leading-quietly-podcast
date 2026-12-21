@@ -1,5 +1,28 @@
 [
  {
+  "day": 27,
+  "week": 4,
+  "track": "Running the Room and Leading Specialists",
+  "kind": "case_study",
+  "title": "Servant Leadership Without Being Soft (James Hunter & Simon Sinek)",
+  "homework": "Ask one person on your team this week: 'What obstacle is slowing you down that I should clear?'",
+  "format": "two-host",
+  "guid": "leading-quietly-day-027",
+  "publishedAt": "2026-12-21T11:45:00",
+  "audioPath": "/audio/day-027-servant-leadership-without-being-soft-james-hunter-simon-sin-4506669.mp3",
+  "transcriptPath": "/transcripts/day-027-4506669.txt",
+  "audioBytes": 4506669,
+  "durationSeconds": 375,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1074,
+   "lra": 4.5,
+   "lufs": -16.6,
+   "dipSeconds": 0.5,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 26,
   "week": 4,
   "track": "Running the Room and Leading Specialists",
