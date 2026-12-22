@@ -1,5 +1,28 @@
 [
  {
+  "day": 28,
+  "week": 4,
+  "track": "Running the Room and Leading Specialists",
+  "kind": "drill",
+  "title": "Week 4 Spoken Drill: Chairing Reviews and Leading Specialists",
+  "homework": "Answer aloud in 60 seconds: 'How will you lead someone who has more deal or technical experience than you do?'",
+  "format": "two-host",
+  "guid": "leading-quietly-day-028",
+  "publishedAt": "2026-12-22T11:45:00",
+  "audioPath": "/audio/day-028-week-4-spoken-drill-chairing-reviews-and-leading-specialists-4965741.mp3",
+  "transcriptPath": "/transcripts/day-028-4965741.txt",
+  "audioBytes": 4965741,
+  "durationSeconds": 413,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1197,
+   "lra": 4.0,
+   "lufs": -17.0,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 27,
   "week": 4,
   "track": "Running the Room and Leading Specialists",
