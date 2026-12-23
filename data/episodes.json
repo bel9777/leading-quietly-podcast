@@ -1,5 +1,28 @@
 [
  {
+  "day": 29,
+  "week": 5,
+  "track": "Hard Conversations and Calm Negotiation",
+  "kind": "playbook",
+  "title": "The 48-Hour Rule for Hard Conversations",
+  "homework": "Identify one feedback item or misalignment you have been postponing and schedule a private 15-minute talk within 48 hours.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-029",
+  "publishedAt": "2026-12-23T11:45:00",
+  "audioPath": "/audio/day-029-the-48-hour-rule-for-hard-conversations-4344525.mp3",
+  "transcriptPath": "/transcripts/day-029-4344525.txt",
+  "audioBytes": 4344525,
+  "durationSeconds": 361,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1117,
+   "lra": 4.3,
+   "lufs": -16.3,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 28,
   "week": 4,
   "track": "Running the Room and Leading Specialists",
