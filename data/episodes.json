@@ -1,5 +1,28 @@
 [
  {
+  "day": 30,
+  "week": 5,
+  "track": "Hard Conversations and Calm Negotiation",
+  "kind": "playbook",
+  "title": "Pre-Committing Your Floor So You Never Give Ground to Keep Peace",
+  "homework": "Before your next pushback or negotiation, write your Target, Hard Limit, and Pause Phrase on one sheet of paper.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-030",
+  "publishedAt": "2026-12-24T11:45:00",
+  "audioPath": "/audio/day-030-pre-committing-your-floor-so-you-never-give-ground-to-keep-p-4747725.mp3",
+  "transcriptPath": "/transcripts/day-030-4747725.txt",
+  "audioBytes": 4747725,
+  "durationSeconds": 395,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1157,
+   "lra": 4.1,
+   "lufs": -16.4,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 29,
   "week": 5,
   "track": "Hard Conversations and Calm Negotiation",
