@@ -1,5 +1,28 @@
 [
  {
+  "day": 31,
+  "week": 5,
+  "track": "Hard Conversations and Calm Negotiation",
+  "kind": "script_lab",
+  "title": "Writing Your First Two Sentences for Tough Feedback (Role-Play)",
+  "homework": "Draft the exact two opening sentences for a real conversation you may need to have, and read them aloud once.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-031",
+  "publishedAt": "2026-12-25T11:45:00",
+  "audioPath": "/audio/day-031-writing-your-first-two-sentences-for-tough-feedback-role-pla-4264749.mp3",
+  "transcriptPath": "/transcripts/day-031-4264749.txt",
+  "audioBytes": 4264749,
+  "durationSeconds": 355,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1096,
+   "lra": 3.9,
+   "lufs": -16.9,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 30,
   "week": 5,
   "track": "Hard Conversations and Calm Negotiation",
