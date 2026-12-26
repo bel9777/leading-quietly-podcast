@@ -1,5 +1,28 @@
 [
  {
+  "day": 32,
+  "week": 5,
+  "track": "Hard Conversations and Calm Negotiation",
+  "kind": "research",
+  "title": "Negotiating by Listening: Chris Voss's Calibrated Questions",
+  "homework": "Use one 'How' or 'What' calibrated question in a discussion about timing, scope, or price today — then stay quiet until they answer.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-032",
+  "publishedAt": "2026-12-26T11:45:00",
+  "audioPath": "/audio/day-032-negotiating-by-listening-chris-voss-s-calibrated-questions-4851693.mp3",
+  "transcriptPath": "/transcripts/day-032-4851693.txt",
+  "audioBytes": 4851693,
+  "durationSeconds": 404,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1131,
+   "lra": 3.7,
+   "lufs": -16.5,
+   "dipSeconds": 0.2,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 31,
   "week": 5,
   "track": "Hard Conversations and Calm Negotiation",
