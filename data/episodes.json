@@ -1,5 +1,51 @@
 [
  {
+  "day": 34,
+  "week": 5,
+  "track": "Hard Conversations and Calm Negotiation",
+  "kind": "case_study",
+  "title": "Escalating Bad News Early Without Drama",
+  "homework": "Next time an issue surfaces, bring a one-paragraph options-and-recommendation brief instead of just reporting the problem.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-034",
+  "publishedAt": "2026-12-28T11:45:00",
+  "audioPath": "/audio/day-034-escalating-bad-news-early-without-drama-5024205.mp3",
+  "transcriptPath": "/transcripts/day-034-5024205.txt",
+  "audioBytes": 5024205,
+  "durationSeconds": 418,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1202,
+   "lra": 3.8,
+   "lufs": -16.5,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
+  "day": 33,
+  "week": 5,
+  "track": "Hard Conversations and Calm Negotiation",
+  "kind": "failure_mode",
+  "title": "The False Peace of Vague Requests (No Date, No Standard)",
+  "homework": "Make one request today that explicitly includes what done looks like and the exact date you need it.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-033",
+  "publishedAt": "2026-12-27T11:45:00",
+  "audioPath": "/audio/day-033-the-false-peace-of-vague-requests-no-date-no-standard-4770477.mp3",
+  "transcriptPath": "/transcripts/day-033-4770477.txt",
+  "audioBytes": 4770477,
+  "durationSeconds": 397,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1228,
+   "lra": 4.1,
+   "lufs": -16.7,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 32,
   "week": 5,
   "track": "Hard Conversations and Calm Negotiation",
