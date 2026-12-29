@@ -1,5 +1,28 @@
 [
  {
+  "day": 35,
+  "week": 5,
+  "track": "Hard Conversations and Calm Negotiation",
+  "kind": "drill",
+  "title": "Week 5 Spoken Drill: Tough Talks, Pushback, and Calm Negotiation",
+  "homework": "Answer aloud in 60 seconds: 'Tell me about how you handle a difficult conversation or pushback.'",
+  "format": "two-host",
+  "guid": "leading-quietly-day-035",
+  "publishedAt": "2026-12-29T11:45:00",
+  "audioPath": "/audio/day-035-week-5-spoken-drill-tough-talks-pushback-and-calm-negotiatio-4956813.mp3",
+  "transcriptPath": "/transcripts/day-035-4956813.txt",
+  "audioBytes": 4956813,
+  "durationSeconds": 413,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1176,
+   "lra": 3.6,
+   "lufs": -16.9,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 34,
   "week": 5,
   "track": "Hard Conversations and Calm Negotiation",
