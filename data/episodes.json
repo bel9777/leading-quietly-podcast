@@ -1,5 +1,28 @@
 [
  {
+  "day": 36,
+  "week": 6,
+  "track": "Taking Over a Team and Scaling Beyond Yourself",
+  "kind": "playbook",
+  "title": "First 90 Days: Stepping Up From Inside the Department",
+  "homework": "Draft three listening questions you would ask each teammate in week one of a bigger role.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-036",
+  "publishedAt": "2026-12-30T11:45:00",
+  "audioPath": "/audio/day-036-first-90-days-stepping-up-from-inside-the-department-5528205.mp3",
+  "transcriptPath": "/transcripts/day-036-5528205.txt",
+  "audioBytes": 5528205,
+  "durationSeconds": 460,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1320,
+   "lra": 4.3,
+   "lufs": -16.7,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 35,
   "week": 5,
   "track": "Hard Conversations and Calm Negotiation",
