@@ -1,5 +1,28 @@
 [
  {
+  "day": 37,
+  "week": 6,
+  "track": "Taking Over a Team and Scaling Beyond Yourself",
+  "kind": "playbook",
+  "title": "Handing Off Real Ownership: Named Owner + Named Backup",
+  "homework": "List your top three recurring tasks and write down who the Named Owner and Named Backup should be for each.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-037",
+  "publishedAt": "2026-12-31T11:45:00",
+  "audioPath": "/audio/day-037-handing-off-real-ownership-named-owner-named-backup-5255181.mp3",
+  "transcriptPath": "/transcripts/day-037-5255181.txt",
+  "audioBytes": 5255181,
+  "durationSeconds": 437,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1321,
+   "lra": 4.4,
+   "lufs": -16.9,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 36,
   "week": 6,
   "track": "Taking Over a Team and Scaling Beyond Yourself",
