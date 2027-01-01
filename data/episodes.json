@@ -1,5 +1,28 @@
 [
  {
+  "day": 38,
+  "week": 6,
+  "track": "Taking Over a Team and Scaling Beyond Yourself",
+  "kind": "script_lab",
+  "title": "Leading Former Peers Without Awkwardness (Role-Play)",
+  "homework": "Rehearse out loud the first three sentences you would say to a senior teammate when stepping into a leadership role over them.",
+  "format": "two-host",
+  "guid": "leading-quietly-day-038",
+  "publishedAt": "2027-01-01T11:45:00",
+  "audioPath": "/audio/day-038-leading-former-peers-without-awkwardness-role-play-4208301.mp3",
+  "transcriptPath": "/transcripts/day-038-4208301.txt",
+  "audioBytes": 4208301,
+  "durationSeconds": 350,
+  "ttsModel": "gemini-3.8-flash-tts",
+  "metrics": {
+   "words": 1159,
+   "lra": 3.8,
+   "lufs": -16.8,
+   "dipSeconds": 0.0,
+   "silenceRatio": 0.0
+  }
+ },
+ {
   "day": 37,
   "week": 6,
   "track": "Taking Over a Team and Scaling Beyond Yourself",
